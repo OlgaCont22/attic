@@ -1263,18 +1263,15 @@ function applyPosterTilt(zd, nx, ny) {
   el.style.boxShadow =
     `${(-nx * 10).toFixed(1)}px ${(16 - ny * 10).toFixed(1)}px 48px rgba(0,0,0,0.85), ` +
     `${(-nx * 5).toFixed(1)}px ${(8 - ny * 5).toFixed(1)}px 24px rgba(0,0,0,0.7)`;
+  
   const g = state.posterGlare;
   if (!g) return;
-  if (g.style.display !== 'block') {
-    g.style.display = 'block';
-    g.style.width = zd.finalW + 'px';
-    g.style.height = zd.finalH + 'px';
-  }
+  
+  g.style.opacity = '0';
   g.style.transition = 'transform 0.12s ease-out, opacity 0.25s ease';
   g.style.transform = t;
   g.style.setProperty('--gx', ((nx + 1) * 50).toFixed(1) + '%');
   g.style.setProperty('--gy', ((ny + 1) * 50).toFixed(1) + '%');
-  g.style.opacity = String(state.isLightOn ? 1 : 0.3);
 }
 function resetPosterTilt(zd) {
   const el = zd.el;
