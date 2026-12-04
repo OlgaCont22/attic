@@ -1222,6 +1222,13 @@ function setupPosterTilt() {
   glare.id = 'posterGlare';
   scene.appendChild(glare);
   state.posterGlare = glare;
+
+  // === НОВЫЙ ПАРАМЕТР: Множитель чувствительности ===
+  // 1.0 = как было изначально
+  // 1.5 = максимальный наклон достигается на 66% пути к краю
+  // 2.0 = максимальный наклон достигается на 50% пути к краю (в 2 раза чувствительнее)
+  const TILT_SENSITIVITY = 1.8; 
+
   scene.addEventListener('pointermove', (e) => {
     const zd = state.currentExpandedPoster;
     if (!zd || state.isAnimating) return;
@@ -1229,14 +1236,24 @@ function setupPosterTilt() {
     const x = (e.clientX - rect.left) * state.sceneW / rect.width;
     const y = (e.clientY - rect.top) * state.sceneH / rect.height;
     const { cx, cy } = posterCenter(zd);
-    const nx = (x - cx) / zd.finalW * 2 - 1;
-    const ny = (y - cy) / zd.finalH * 2 - 1;
-    if (Math.abs(nx) > 1.1 || Math.abs(ny) > 1.1) {
+    
+    // 1. Сначала считаем "сырые" координаты (от -1 до 1 по краям постера)
+    const nx_raw = (x - cx) / zd.finalW * 2 - 1;
+    const ny_raw = (y - cy) / zd.finalH * 2 - 1;
+    
+    // 2. Если курсор значительно вышел за пределы постера, сбрасываем наклон
+    if (Math.abs(nx_raw) > 1.2 || Math.abs(ny_raw) > 1.2) {
       resetPosterTilt(zd);
       return;
     }
-    applyPosterTilt(zd, Math.max(-1, Math.min(1, nx)), Math.max(-1, Math.min(1, ny)));
+    
+    // 3. Применяем чувствительность и жестко ограничиваем диапазон от -1 до 1
+    const nx = Math.max(-1, Math.min(1, nx_raw * TILT_SENSITIVITY));
+    const ny = Math.max(-1, Math.min(1, ny_raw * TILT_SENSITIVITY));
+    
+    applyPosterTilt(zd, nx, ny);
   });
+
   scene.addEventListener('pointerleave', () => {
     const zd = state.currentExpandedPoster;
     if (zd && !state.isAnimating) resetPosterTilt(zd);
