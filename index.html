@@ -40,7 +40,7 @@ transition: opacity 0.12s ease;
 #bgOn {
   opacity: 0;
 }
-# {
+#bgOff {
   opacity: 1;
 }
 /* ========== ФОНАРИК (в темноте) ========== */
@@ -278,7 +278,7 @@ text-shadow: 0 0 10px #fff, 0 0 20px #fff;
 </div>
 <div class="scene" id="scene" style="display: none;">
 <div id="bgWrap">
-<img id="" class="bg" alt="">
+<img id="bgOff" class="bg" alt="">
 <img id="bgOn" class="bg" alt="">
 <img id="bgFlash" class="bg" alt="">
 <canvas id="floorCracks" class="bg"></canvas>
@@ -295,7 +295,7 @@ text-shadow: 0 0 10px #fff, 0 0 20px #fff;
 <img id="pullCord" class="pull-cord" alt="Выключатель-шнурок">
 </div>
 <script>
-const BG_OFF = './images/.jpg';
+const BG_OFF = './images/bgOff.jpg';
 const BG_ON  = './images/bgOn.jpg';
 // ========== ВЫКЛЮЧАТЕЛЬ-ШНУРОК ==========
 const PULL_CORD_URL = './images/cord.png';
@@ -639,7 +639,7 @@ async function initialize() {
   state.sceneH = h;
   state.loadedPosters = loadedPosters;
   state.cordImg = cordImg;
-  document.getElementById('').src = BG_OFF;
+  document.getElementById('bgOff').src = BG_OFF;
   document.getElementById('bgOn').src = BG_ON;
   document.getElementById('bgFlash').src = BG_ON;
   state.allAssetsLoaded = true;
@@ -1360,7 +1360,7 @@ function stopAmbientFlicker() {
 }
 // ========== СВЕТ ==========
 function toggleLight() {
-  const  = document.getElementById('');
+  const bgOff = document.getElementById('bgOff');
   const bgOn = document.getElementById('bgOn');
   const wrap = document.getElementById('bgWrap');
   playSwitchSound();
@@ -1370,7 +1370,7 @@ function toggleLight() {
     cancelWarmup();
     wrap.style.filter = 'brightness(1)';
     bgOn.style.opacity = '0';
-    .style.opacity = '1';
+    bgOff.style.opacity = '1';
     state.isLightOn = false;
     playAfterglow();
   } else {
